@@ -1,8 +1,8 @@
-"""Run one editable fake-signal example through the sampler and BPM detector."""
+"""Run one editable rhythmic-signal example through the sampler and BPM detector."""
 
 from detection import estimate_bpm
-from reference_signal import rectangular_pulses
 from sampling import sample_signal
+from signal_generator import create_rectangular_pulse_generator
 
 TRUE_BPM = 120
 PULSE_WIDTH_MS = 50
@@ -13,7 +13,7 @@ OFFSET_SECONDS = 0.0
 
 def main():
     """Print the measurements and estimate for the settings above."""
-    signal = rectangular_pulses(TRUE_BPM, PULSE_WIDTH_MS)
+    signal = create_rectangular_pulse_generator(TRUE_BPM, PULSE_WIDTH_MS)
     times, amplitudes = sample_signal(
         signal, SAMPLING_FREQUENCY_HZ, DURATION_SECONDS, OFFSET_SECONDS,
     )

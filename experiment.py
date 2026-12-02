@@ -7,8 +7,8 @@ import sys
 import tempfile
 
 from detection import estimate_bpm
-from reference_signal import rectangular_pulses
 from sampling import sample_signal
+from signal_generator import create_rectangular_pulse_generator
 
 DEFAULT_BPMS = (60, 90, 120, 150)
 DEFAULT_WIDTHS_MS = (25, 50, 100)
@@ -48,15 +48,15 @@ def run_experiment(output: Path, bpms=DEFAULT_BPMS, widths=DEFAULT_WIDTHS_MS,
             writer.writeheader()
             for bpm in bpms:
                 for width in widths:
-                    fixture = rectangular_pulses(bpm, width)
+                    generator = create_rectangular_pulse_generator(bpm, width)
                     for rate in rates:
                         # Validate before dividing by the sampling rate.
-                        sample_signal(fixture, rate, duration)
+                        sample_signal(generator, rate, duration)
                         for k in range(offset_count):
                             fraction = k / offset_count
                             offset = fraction / rate
                             times, values = sample_signal(
-                                fixture, rate, duration, offset)
+                                generator, rate, duration, offset)
                             result = estimate_bpm(values, rate)
                             writer.writerow({
                                 "true_bpm": bpm,
@@ -79,7 +79,7 @@ def run_experiment(output: Path, bpms=DEFAULT_BPMS, widths=DEFAULT_WIDTHS_MS,
 
 
 def main():
-    """Run a configurable reference-fixture grid from the command line."""
+    """Run a configurable signal-generator grid from the command line."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path,
                         default=Path("results/experiment.csv"))
