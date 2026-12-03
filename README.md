@@ -269,6 +269,33 @@ older successful runs. Failed runs preserve the previous file: export uses a
 temporary file and replaces the destination only on success. Errors go to stderr
 and exit nonzero. Demo messages also go to stderr; VS Code displays these normally.
 
+## Zhengyuan's error analysis
+
+`EECS50_error_analysis.py` was written by **Zhengyuan Liu** and added from the
+file he supplied, without changing its contents. Install the updated requirements
+to include pandas, then run from the project folder:
+
+```sh
+python -m pip install -r requirements.txt
+python EECS50_error_analysis.py results/experiment.csv
+```
+
+The script prints a summary by sampling frequency and writes three files next
+to the script:
+
+- `EECS50_error_analysis_summary.csv`: case counts, numeric-estimate counts,
+  mean absolute BPM error, and detection rate for each sampling frequency.
+- `EECS50_bpm_error.png`: mean absolute error among numeric estimates.
+- `EECS50_detection_rate.png`: percentage of cases producing a numeric estimate.
+
+The script counts a nonblank estimate as a detection; detection rate is not the
+percentage of correct estimates. Mean error excludes insufficient detections,
+so read both plots together. Runs replace these three output files.
+
+The current `results/experiment.csv` still uses the reference fixture. Matthew's
+generator integration is on `matthew-signal-generator`, not `main`; regenerate
+the experiment after integration before drawing final team conclusions.
+
 ## Current evidence and numerical convention
 
 The fixture includes pulse starts and excludes pulse ends. Timestamps within four
